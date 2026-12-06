@@ -1,0 +1,403 @@
+import { useState } from "react";
+
+type IconName =
+  | "arrow"
+  | "book"
+  | "box"
+  | "calendar"
+  | "chart"
+  | "check"
+  | "chevron"
+  | "clock"
+  | "code"
+  | "file"
+  | "heart"
+  | "light"
+  | "menu"
+  | "people"
+  | "search"
+  | "target"
+  | "x";
+
+function Icon({ name, className = "h-5 w-5" }: { name: IconName; className?: string }) {
+  const paths: Record<IconName, React.ReactNode> = {
+    arrow: <><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>,
+    book: <><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" /></>,
+    box: <><path d="m21 8-9 5-9-5 9-5 9 5Z" /><path d="m3 8 9 5 9-5M3 8v8l9 5 9-5V8M12 13v8" /></>,
+    calendar: <><path d="M8 2v4M16 2v4M3 10h18" /><rect width="18" height="18" x="3" y="4" rx="2" /></>,
+    chart: <><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" /></>,
+    check: <path d="m5 12 4 4L19 6" />,
+    chevron: <path d="m9 18 6-6-6-6" />,
+    clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+    code: <><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14" /></>,
+    file: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6M8 13h8M8 17h6" /></>,
+    heart: <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />,
+    light: <><path d="M9 18h6M10 22h4" /><path d="M8.5 14.5A7 7 0 1 1 15.5 14.5c-.9.7-1.5 1.5-1.5 2.5h-4c0-1-.6-1.8-1.5-2.5Z" /></>,
+    menu: <><path d="M4 7h16M4 12h16M4 17h16" /></>,
+    people: <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></>,
+    search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>,
+    target: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></>,
+    x: <><path d="M6 6l12 12M18 6 6 18" /></>,
+  };
+  return (
+    <svg aria-hidden="true" className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      {paths[name]}
+    </svg>
+  );
+}
+
+function Cupcake({ className = "h-8 w-8" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M15 24.5h34l-4.7 31H19.7l-4.7-31Z" fill="white" stroke="#353333" strokeWidth="4" strokeLinejoin="round" />
+      <path d="m24 29 2 21M40 29l-2 21M32 29v21" stroke="#353333" strokeWidth="2.5" />
+      <path d="M12 24.5C13.6 12.9 21 7 32 7s18.4 5.9 20 17.5H12Z" fill="#F9B60A" stroke="#353333" strokeWidth="4" strokeLinejoin="round" />
+      <circle cx="23" cy="16" r="1.7" fill="white" /><circle cx="36" cy="13" r="1.7" fill="white" /><circle cx="44" cy="18" r="1.7" fill="white" />
+    </svg>
+  );
+}
+
+const navItems = [
+  ["inicio", "Portada"],
+  ["introduccion", "Introducción"],
+  ["integrantes", "Integrantes"],
+  ["proyecto", "Proyecto"],
+  ["evidencias", "Evidencias"],
+  ["conclusiones", "Conclusiones"],
+];
+
+const indexItems = [
+  { number: "01", title: "Introducción", subtitle: "Propósito y presentación", href: "#introduccion", color: "#FFE9A2" },
+  { number: "02", title: "Integrantes", subtitle: "Conoce a Tecno Chigüires", href: "#integrantes", color: "#E7E0F3" },
+  { number: "03", title: "PanQueo", subtitle: "Contexto y objetivos", href: "#proyecto", color: "#DCE8F8" },
+  { number: "04", title: "Metodología", subtitle: "Nuestro proceso de trabajo", href: "#metodologia", color: "#DFF1D7" },
+  { number: "05", title: "Evidencias", subtitle: "Actividades desarrolladas", href: "#evidencias", color: "#F9DDDF" },
+  { number: "06", title: "Aprendizajes", subtitle: "Reflexión profesional", href: "#aprendizajes", color: "#E7E0F3" },
+  { number: "07", title: "Conclusiones", subtitle: "Cierre del portafolio", href: "#conclusiones", color: "#FFE9A2" },
+];
+
+const team = [
+  { name: "Samuel Jiménez", initials: "SJ", description: "Participa en el análisis del proyecto y en la construcción de soluciones tecnológicas para PanQueo.", focus: "Análisis y desarrollo" },
+  { name: "Roiner Martínez", initials: "RM", description: "Contribuye con la organización del trabajo, la investigación y el desarrollo progresivo de la propuesta.", focus: "Investigación y desarrollo" },
+  { name: "Mariangel Ortiz", initials: "MO", description: "Aporta una mirada creativa y crítica a la experiencia, la identidad y la documentación del proyecto.", focus: "Diseño y documentación" },
+  { name: "Fabiana Rodríguez", initials: "FR", description: "Colabora en la definición de necesidades, la organización de contenidos y la validación de los avances.", focus: "Contenido y validación" },
+  { name: "Yeismar Ruiz", initials: "YR", description: "Participa en la investigación sociocrítica y en la conexión de la solución con su contexto de aplicación.", focus: "Enfoque sociocrítico" },
+];
+
+const evidence = [
+  {
+    number: "01",
+    type: "Diagnóstico",
+    title: "Levantamiento de información",
+    date: "Fecha por agregar",
+    objective: "Identificar las necesidades, dificultades y oportunidades presentes en la gestión cotidiana del emprendimiento.",
+    description: "Entrevistas, observación del proceso y organización de los hallazgos relacionados con pedidos, producción, inventario y ventas.",
+    reflection: "Aprendimos que una solución tecnológica debe partir de escuchar y comprender a sus usuarios antes de definir funcionalidades.",
+    application: "En el campo laboral, esta práctica permite diseñar productos pertinentes y reducir decisiones basadas en suposiciones.",
+    icon: "search" as IconName,
+    color: "#FFE9A2",
+  },
+  {
+    number: "02",
+    type: "Diseño UX/UI",
+    title: "Prototipo e identidad de PanQueo",
+    date: "Fecha por agregar",
+    objective: "Transformar las necesidades detectadas en una experiencia digital clara, accesible y coherente con el negocio.",
+    description: "Creación de flujos, pantallas, componentes y guía visual para representar el funcionamiento esperado de la aplicación.",
+    reflection: "Comprendimos que el diseño no es solo apariencia: también organiza información, guía acciones y facilita el trabajo.",
+    application: "Podemos aplicar este proceso en sistemas reales para mejorar usabilidad, adopción y consistencia de marca.",
+    icon: "light" as IconName,
+    color: "#DCE8F8",
+  },
+  {
+    number: "03",
+    type: "Desarrollo",
+    title: "Construcción de los módulos",
+    date: "Fecha por agregar",
+    objective: "Implementar progresivamente las herramientas principales para administrar las operaciones del emprendimiento.",
+    description: "Desarrollo y validación de módulos para pedidos, producción, inventario, ventas y visualización de información.",
+    reflection: "Fortalecimos la planificación, la resolución de problemas y la colaboración necesaria para construir un producto funcional.",
+    application: "Estas competencias son transferibles a equipos de desarrollo de software y proyectos tecnológicos multidisciplinarios.",
+    icon: "code" as IconName,
+    color: "#DFF1D7",
+  },
+];
+
+const phases = [
+  ["01", "Diagnosticar", "Comprender el contexto y a las personas.", "search"],
+  ["02", "Definir", "Priorizar problemas y objetivos.", "target"],
+  ["03", "Diseñar", "Convertir ideas en una experiencia.", "light"],
+  ["04", "Desarrollar", "Construir y validar la solución.", "code"],
+];
+
+export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <div className="min-h-screen overflow-hidden bg-[#FAF9F6] text-[#403F3F]">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-black/[.06] bg-[#fffdf9]/90 backdrop-blur-xl">
+        <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between px-5 sm:px-8">
+          <a href="#inicio" className="flex items-center gap-2" onClick={() => setMenuOpen(false)}>
+            <Cupcake className="h-9 w-9" />
+            <span className="text-[22px] font-bold tracking-[-.04em] text-[#F9B60A]">PanQueo</span>
+          </a>
+          <nav className="hidden items-center gap-7 text-[12px] font-medium lg:flex">
+            {navItems.map(([href, label]) => <a key={href} className="nav-link" href={`#${href}`}>{label}</a>)}
+          </nav>
+          <div className="hidden items-center gap-3 sm:flex">
+            <span className="text-[10px] font-semibold uppercase tracking-[.15em] text-[#8B8580]">Portafolio académico</span>
+            <span className="rounded-full bg-[#403F3F] px-3 py-1.5 text-[10px] font-semibold text-white">PST III</span>
+          </div>
+          <button type="button" aria-label="Abrir menú" onClick={() => setMenuOpen(!menuOpen)} className="grid h-10 w-10 place-items-center rounded-full bg-[#FFE9A2] lg:hidden">
+            <Icon name={menuOpen ? "x" : "menu"} />
+          </button>
+        </div>
+        {menuOpen && <nav className="border-t border-black/5 bg-[#FFFDF9] px-5 py-3 lg:hidden">{navItems.map(([href, label]) => <a key={href} href={`#${href}`} onClick={() => setMenuOpen(false)} className="block border-b border-black/5 py-3 text-sm">{label}</a>)}</nav>}
+      </header>
+
+      <main>
+        <section id="inicio" className="cover-section relative min-h-screen scroll-mt-20 pt-[72px]">
+          <div className="cover-dots" />
+          <div className="mx-auto grid min-h-[calc(100vh-72px)] max-w-[1240px] gap-12 px-5 py-12 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:py-20">
+            <div className="relative z-10">
+              <div className="mb-9 flex items-center gap-4">
+                <img src="/images/uneti-logo.png" alt="Logo de la UNETI" className="h-16 w-16 rounded-xl bg-white object-contain p-1 shadow-sm" />
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[.18em] text-[#816517]">República Bolivariana de Venezuela</p>
+                  <p className="mt-1 max-w-md text-[11px] font-semibold uppercase leading-5 tracking-[.12em] text-[#5F5A55]">Universidad Nacional Experimental de las Telecomunicaciones e Informática</p>
+                </div>
+              </div>
+              <p className="mb-4 text-sm font-semibold text-[#638DC9]">Formación Sociocrítica III</p>
+              <h1 className="cover-title">PanQueo</h1>
+              <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-tight tracking-[-.04em] sm:text-5xl">Tecnología que organiza ideas y <span className="text-[#F9B60A]">hornea futuro.</span></h2>
+              <p className="mt-7 max-w-lg text-base leading-7 text-[#746F6B]">Portafolio de evidencias sobre el diseño y desarrollo de un sistema para la gestión de producción y ventas de repostería.</p>
+              <a href="#indice" className="primary-button mt-9">Explorar portafolio <Icon name="arrow" className="h-4 w-4" /></a>
+            </div>
+
+            <div className="cover-sheet">
+              <div className="flex items-center justify-between border-b border-black/10 pb-5">
+                <div className="flex items-center gap-2"><Cupcake className="h-10 w-10" /><span className="text-xl font-bold text-[#F9B60A]">PanQueo</span></div>
+                <span className="text-[10px] font-semibold uppercase tracking-[.15em] text-[#8E8984]">2026</span>
+              </div>
+              <div className="py-8">
+                <p className="cover-label">Datos académicos</p>
+                <DataRow label="Institución" value="UNETI" />
+                <DataRow label="Unidad curricular" value="Formación Sociocrítica III" />
+                <DataRow label="Profesor" value="Reinaldo Leones" />
+                <DataRow label="Equipo" value="Tecno Chigüires" />
+                <DataRow label="Fecha" value="7 de diciembre de 2026" />
+              </div>
+              <div className="rounded-2xl bg-[#FFF3C6] p-5">
+                <p className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#8D6B12]">Autores</p>
+                <div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3">
+                  {team.map((member, index) => <div key={member.name} className="flex items-center gap-2 text-xs"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white text-[8px] font-bold">0{index + 1}</span>{member.name}</div>)}
+                </div>
+              </div>
+              <div className="absolute -right-4 -top-4 grid h-16 w-16 rotate-6 place-items-center rounded-2xl bg-[#84BF63] text-white shadow-lg"><Icon name="file" className="h-7 w-7" /></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="indice" className="scroll-mt-20 bg-[#403F3F] py-24 text-white sm:py-28">
+          <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
+            <div className="grid gap-12 lg:grid-cols-[.55fr_1.45fr]">
+              <div>
+                <ChapterLabel number="00" text="Contenido" dark />
+                <h2 className="mt-6 text-4xl font-bold tracking-[-.045em] sm:text-5xl">Índice del portafolio</h2>
+                <p className="mt-5 max-w-xs text-sm leading-7 text-white/50">Una ruta ordenada por las etapas, evidencias y aprendizajes del proyecto.</p>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {indexItems.map((item) => (
+                  <a key={item.number} href={item.href} className="index-card group">
+                    <span className="grid h-10 w-10 place-items-center rounded-full text-[10px] font-bold text-[#403F3F]" style={{ backgroundColor: item.color }}>{item.number}</span>
+                    <div><h3 className="font-semibold">{item.title}</h3><p className="mt-1 text-xs text-white/45">{item.subtitle}</p></div>
+                    <Icon name="chevron" className="ml-auto h-4 w-4 text-white/30 transition-transform group-hover:translate-x-1" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="introduccion" className="portfolio-section scroll-mt-20">
+          <div className="portfolio-grid">
+            <SectionAside number="01" title="Introducción" note="Punto de partida" />
+            <div className="portfolio-content">
+              <p className="lead-text">Este portafolio documenta el recorrido de nuestro equipo durante la creación de PanQueo: desde la comprensión del problema hasta el diseño y desarrollo de una solución tecnológica.</p>
+              <div className="mt-10 grid gap-5 md:grid-cols-2">
+                <InfoBlock icon="target" title="Objetivo del portafolio" text="Presentar, desde la unidad curricular Formación Sociocrítica III, un avance creativo y crítico de nuestro proyecto PanQueo, mostrando su evolución, sus aportes y la reflexión construida por el equipo." />
+                <InfoBlock icon="people" title="Presentación del equipo" text="Somos Samuel, Roiner, Mariangel, Fabiana y Yeismar: cinco estudiantes de la UNETI que, como Tecno Chigüires, combinamos investigación, creatividad y desarrollo para construir una propuesta útil." />
+              </div>
+              <blockquote className="portfolio-quote">“No documentamos únicamente el resultado: registramos cómo cada decisión nos ayudó a aprender y mejorar.”</blockquote>
+            </div>
+          </div>
+        </section>
+
+        <section id="integrantes" className="portfolio-section scroll-mt-20 bg-white">
+          <div className="portfolio-grid">
+            <SectionAside number="02" title="Integrantes" note="Tecno Chigüires" />
+            <div className="portfolio-content">
+              <ChapterLabel number="05" text="Autores del portafolio" />
+              <h2 className="section-title mt-6">Cinco perspectivas,<br /><span>un mismo propósito.</span></h2>
+              <p className="mt-7 max-w-3xl text-base leading-8 text-[#716C67]">Nuestro equipo reúne diferentes formas de pensar y crear. Cada integrante participa activamente en la investigación, el análisis sociocrítico y la construcción de PanQueo.</p>
+              <div className="team-grid mt-12">
+                {team.map((member, index) => (
+                  <article key={member.name} className={`member-profile ${index === team.length - 1 ? "md:col-span-2 lg:col-span-1" : ""}`}>
+                    <div className="flex items-start justify-between">
+                      <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#FFE9A2] text-sm font-bold text-[#75590E]">{member.initials}</span>
+                      <span className="text-[10px] font-bold text-[#B4ADA6]">0{index + 1}</span>
+                    </div>
+                    <h3 className="mt-7 text-xl font-semibold">{member.name}</h3>
+                    <p className="mt-1 text-[10px] font-semibold uppercase tracking-[.12em] text-[#638DC9]">{member.focus}</p>
+                    <p className="mt-4 text-sm leading-6 text-[#77706A]">{member.description}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="proyecto" className="portfolio-section scroll-mt-20">
+          <div className="portfolio-grid">
+            <SectionAside number="03" title="El proyecto" note="Contexto y propósito" />
+            <div className="portfolio-content">
+              <ChapterLabel number="PST III" text="PanQueo" />
+              <h2 className="section-title mt-6">Una respuesta digital a una <span>necesidad real.</span></h2>
+              <p className="mt-7 max-w-3xl text-base leading-8 text-[#716C67]">PanQueo es un sistema de gestión para pequeños emprendimientos de repostería. Centraliza información que suele estar dispersa y facilita el seguimiento de pedidos, la planificación de la producción, el control del inventario y el registro de ventas.</p>
+
+              <div className="mt-12 grid gap-4 sm:grid-cols-3">
+                <ProjectCard icon="search" label="Situación detectada" title="Procesos manuales" text="Información fragmentada que dificulta el control de las operaciones." color="#FFE9A2" />
+                <ProjectCard icon="light" label="Propuesta" title="Gestión centralizada" text="Una experiencia sencilla que reúne tareas y datos en un solo lugar." color="#DCE8F8" />
+                <ProjectCard icon="heart" label="Impacto esperado" title="Más tiempo para crecer" text="Menos carga operativa y mejores decisiones para el emprendimiento." color="#DFF1D7" />
+              </div>
+
+              <div className="objective-panel">
+                <div><p className="cover-label">Objetivo general</p><h3 className="mt-3 text-2xl font-semibold">Desarrollar un sistema de gestión adaptado al proceso de producción y ventas de repostería.</h3></div>
+                <div className="space-y-4">
+                  {["Organizar pedidos y estados de producción.", "Facilitar el control de productos e inventario.", "Ofrecer información útil para la toma de decisiones."].map((item) => <p key={item} className="flex items-start gap-3 text-sm leading-6"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#84BF63] text-white"><Icon name="check" className="h-3 w-3" /></span>{item}</p>)}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="metodologia" className="portfolio-section scroll-mt-20 bg-[#FFF4CE]">
+          <div className="portfolio-grid">
+            <SectionAside number="04" title="Metodología" note="Proceso de trabajo" />
+            <div className="portfolio-content">
+              <p className="lead-text">Trabajamos de forma progresiva: investigamos el contexto, definimos prioridades, diseñamos alternativas y construimos la solución mientras validamos cada avance.</p>
+              <div className="mt-12 grid gap-4 sm:grid-cols-2">
+                {phases.map(([number, title, text, icon]) => (
+                  <div key={number} className="phase-card">
+                    <div className="flex items-start justify-between"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#403F3F] text-white"><Icon name={icon as IconName} className="h-5 w-5" /></span><span className="text-xs font-bold text-[#B39039]">{number}</span></div>
+                    <h3 className="mt-7 text-xl font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-[#77706A]">{text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="evidencias" className="portfolio-section scroll-mt-20">
+          <div className="portfolio-grid">
+            <SectionAside number="05" title="Evidencias" note="Actividades realizadas" />
+            <div className="portfolio-content">
+              <ChapterLabel number="03" text="Registros principales" />
+              <h2 className="section-title mt-6">Lo que hicimos,<br /><span>lo que aprendimos.</span></h2>
+              <p className="mt-6 max-w-2xl leading-7 text-[#77706A]">Cada evidencia se presenta con su objetivo, reseña y reflexión para mostrar tanto el producto obtenido como el aprendizaje detrás del proceso.</p>
+              <div className="mt-12 space-y-7">
+                {evidence.map((item) => <EvidenceCard key={item.number} {...item} />)}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="aprendizajes" className="portfolio-section scroll-mt-20 bg-[#638DC9] text-white">
+          <div className="portfolio-grid">
+            <SectionAside number="06" title="Aprendizajes" note="Reflexión integradora" dark />
+            <div className="portfolio-content">
+              <h2 className="section-title text-white">Crecimos con cada<br /><span className="text-[#FFE9A2]">decisión y desafío.</span></h2>
+              <p className="mt-7 max-w-3xl text-lg leading-8 text-white/70">PST III nos permitió integrar conocimientos técnicos con habilidades de investigación, comunicación y trabajo colaborativo. Aprendimos que la tecnología adquiere valor cuando se construye desde el contexto y en diálogo con las personas.</p>
+              <div className="mt-12 grid gap-4 sm:grid-cols-3">
+                <LearningCard icon="people" title="Trabajo colaborativo" text="Distribuir responsabilidades, comunicar avances y construir acuerdos." />
+                <LearningCard icon="code" title="Pensamiento técnico" text="Convertir necesidades en requisitos, interfaces y funcionalidades." />
+                <LearningCard icon="heart" title="Compromiso social" text="Diseñar tecnología útil, comprensible y conectada con la comunidad." />
+              </div>
+              <div className="mt-12 rounded-2xl border border-white/15 bg-white/[.07] p-7">
+                <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#FFE9A2]">Aplicación en el campo laboral</p>
+                <p className="mt-4 text-lg leading-8 text-white/80">Podremos aplicar este proceso en proyectos profesionales que requieran investigar, planificar, diseñar, desarrollar y validar soluciones junto a equipos multidisciplinarios y usuarios reales.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="conclusiones" className="portfolio-section scroll-mt-20 bg-white">
+          <div className="portfolio-grid">
+            <SectionAside number="07" title="Conclusiones" note="Cierre del portafolio" />
+            <div className="portfolio-content">
+              <div className="conclusion-panel">
+                <Cupcake className="h-16 w-16" />
+                <h2 className="mt-8 max-w-3xl text-4xl font-bold leading-tight tracking-[-.05em] sm:text-6xl">Cuando la tecnología escucha, las buenas ideas <span className="text-[#F9B60A]">crecen.</span></h2>
+                <p className="mt-7 max-w-2xl text-base leading-8 text-[#756F69]">Este espacio queda preparado para incorporar la conclusión final del equipo: síntesis de resultados, alcance logrado, dificultades superadas y próximos pasos de PanQueo.</p>
+                <div className="mt-10 inline-flex items-center gap-3 rounded-full bg-white px-5 py-3 text-xs font-semibold shadow-sm"><Icon name="file" className="h-4 w-4 text-[#F9B60A]" />Contenido final por completar</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-[#403F3F] px-5 py-9 text-white sm:px-8">
+        <div className="mx-auto flex max-w-[1180px] flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2"><Cupcake className="h-9 w-9" /><div><p className="font-semibold text-[#F9B60A]">PanQueo</p><p className="text-[10px] text-white/40">Portafolio PST III</p></div></div>
+          <p className="text-xs text-white/40">Formación Sociocrítica III · Tecno Chigüires · UNETI · 7 de diciembre de 2026</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function ChapterLabel({ number, text, dark = false }: { number: string; text: string; dark?: boolean }) {
+  return <div className={`flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[.18em] ${dark ? "text-[#FFE9A2]" : "text-[#8D6B12]"}`}><span className={`rounded-full px-3 py-1.5 ${dark ? "bg-white/10" : "bg-[#FFE9A2]"}`}>{number}</span>{text}</div>;
+}
+
+function SectionAside({ number, title, note, dark = false }: { number: string; title: string; note: string; dark?: boolean }) {
+  return <aside className={`section-aside ${dark ? "text-white" : ""}`}><span className={`text-xs font-bold ${dark ? "text-[#FFE9A2]" : "text-[#F0A900]"}`}>{number}</span><h2 className="mt-3 text-xl font-semibold">{title}</h2><p className={`mt-2 text-xs ${dark ? "text-white/45" : "text-[#98918B]"}`}>{note}</p><div className={`mt-6 h-px w-10 ${dark ? "bg-white/25" : "bg-black/15"}`} /></aside>;
+}
+
+function DataRow({ label, value }: { label: string; value: string }) {
+  return <div className="grid grid-cols-[125px_1fr] gap-4 border-b border-black/[.07] py-3 text-xs"><span className="text-[#918B86]">{label}</span><span className="font-medium">{value}</span></div>;
+}
+
+function InfoBlock({ icon, title, text }: { icon: IconName; title: string; text: string }) {
+  return <article className="info-block"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#FFE9A2]"><Icon name={icon} className="h-5 w-5" /></span><h3 className="mt-6 text-lg font-semibold">{title}</h3><p className="mt-3 text-sm leading-7 text-[#77706A]">{text}</p></article>;
+}
+
+function ProjectCard({ icon, label, title, text, color }: { icon: IconName; label: string; title: string; text: string; color: string }) {
+  return <article className="project-card" style={{ backgroundColor: color }}><Icon name={icon} className="h-6 w-6" /><p className="mt-12 text-[10px] font-semibold uppercase tracking-[.12em] opacity-60">{label}</p><h3 className="mt-2 text-xl font-semibold">{title}</h3><p className="mt-3 text-sm leading-6 opacity-70">{text}</p></article>;
+}
+
+function EvidenceCard(item: typeof evidence[number]) {
+  return (
+    <article className="evidence-card">
+      <div className="evidence-top" style={{ backgroundColor: item.color }}>
+        <span className="grid h-14 w-14 place-items-center rounded-2xl bg-white/70"><Icon name={item.icon} className="h-6 w-6" /></span>
+        <div className="flex-1"><div className="flex flex-wrap items-center gap-3"><span className="rounded-full bg-white/70 px-3 py-1 text-[9px] font-semibold uppercase tracking-[.1em]">{item.type}</span><span className="flex items-center gap-1.5 text-[10px] opacity-60"><Icon name="calendar" className="h-3 w-3" />{item.date}</span></div><h3 className="mt-4 text-2xl font-semibold">{item.title}</h3></div>
+        <span className="text-4xl font-bold opacity-10">{item.number}</span>
+      </div>
+      <div className="grid gap-7 p-6 sm:p-8 lg:grid-cols-2">
+        <EvidenceText label="Objetivo de la actividad" text={item.objective} icon="target" />
+        <EvidenceText label="Reseña de la evidencia" text={item.description} icon="file" />
+        <EvidenceText label="¿Qué aprendimos?" text={item.reflection} icon="light" />
+        <EvidenceText label="Aplicación laboral" text={item.application} icon="chart" />
+      </div>
+    </article>
+  );
+}
+
+function EvidenceText({ label, text, icon }: { label: string; text: string; icon: IconName }) {
+  return <div><p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.12em] text-[#638DC9]"><Icon name={icon} className="h-4 w-4" />{label}</p><p className="mt-3 text-sm leading-7 text-[#716C67]">{text}</p></div>;
+}
+
+function LearningCard({ icon, title, text }: { icon: IconName; title: string; text: string }) {
+  return <article className="rounded-2xl border border-white/15 bg-white/[.07] p-6"><Icon name={icon} className="h-6 w-6 text-[#FFE9A2]" /><h3 className="mt-7 font-semibold">{title}</h3><p className="mt-3 text-sm leading-6 text-white/55">{text}</p></article>;
+}
