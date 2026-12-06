@@ -328,41 +328,38 @@ export default function App() {
 
         <section id="evidencias" className="portfolio-section scroll-mt-20">
           <div className="portfolio-grid">
-            <SectionAside number="05" title="Evidencias" note="Actividades realizadas" />
+            <SectionAside number="05" title="Evidencias" note="Actividades y ejercicios" />
             <div className="portfolio-content">
-              <ChapterLabel number="03" text="Registros principales" />
-              <h2 className="section-title mt-6">Lo que hicimos,<br /><span>lo que aprendimos.</span></h2>
-              <p className="mt-6 max-w-2xl leading-7 text-[#77706A]">Cada evidencia se presenta con su objetivo, reseña y reflexión para mostrar tanto el producto obtenido como el aprendizaje detrás del proceso.</p>
-              <div className="mt-12 space-y-7">
-                {evidence.map((item) => <EvidenceCard key={item.number} {...item} />)}
+              <ChapterLabel number="Parte principal" text="Actividades de la sesión didáctica" />
+              <h2 className="section-title mt-6">Evidencias de nuestras<br /><span>actividades y ejercicios.</span></h2>
+              <p className="mt-6 max-w-3xl leading-7 text-[#77706A]">Esta es la sección central del portafolio. Las evidencias se organizan por temas y tipos de actividad; cada acceso abrirá una subpágina con el desarrollo completo del trabajo.</p>
+
+              <div className="mt-10 grid gap-4 md:grid-cols-3">
+                {works.map((work) => (
+                  <article key={work.number} className="work-card">
+                    <div className="work-card-visual" style={{ backgroundColor: work.color }}>
+                      <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/75"><Icon name={work.icon} className="h-5 w-5" /></span>
+                      <span className="text-4xl font-bold text-black/[.06]">{work.number}</span>
+                    </div>
+                    <div className="p-5">
+                      <p className="text-[9px] font-semibold uppercase tracking-[.14em] text-[#638DC9]">Tipo de actividad · {work.category}</p>
+                      <h3 className="mt-2 text-lg font-semibold">{work.title}</h3>
+                      <p className="mt-3 text-xs leading-6 text-[#77706A]">{work.description}</p>
+                      <button type="button" onClick={() => setSelectedWork(work)} className="work-button">
+                        Ir a la evidencia
+                        <Icon name="arrow" className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </article>
+                ))}
               </div>
 
               <div className="works-section">
-                <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-                  <div>
-                    <ChapterLabel number="Extra" text="Galería de entregas" />
-                    <h3 className="mt-5 text-3xl font-bold tracking-[-.04em] sm:text-4xl">Nuestros Trabajos</h3>
-                  </div>
-                  <p className="max-w-sm text-sm leading-6 text-[#77706A]">Un espacio para consultar los documentos, presentaciones y avances elaborados durante la unidad curricular.</p>
-                </div>
-                <div className="mt-8 grid gap-4 md:grid-cols-3">
-                  {works.map((work) => (
-                    <article key={work.number} className="work-card">
-                      <div className="work-card-visual" style={{ backgroundColor: work.color }}>
-                        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/75"><Icon name={work.icon} className="h-5 w-5" /></span>
-                        <span className="text-4xl font-bold text-black/[.06]">{work.number}</span>
-                      </div>
-                      <div className="p-5">
-                        <p className="text-[9px] font-semibold uppercase tracking-[.14em] text-[#638DC9]">{work.category}</p>
-                        <h4 className="mt-2 text-lg font-semibold">{work.title}</h4>
-                        <p className="mt-3 text-xs leading-6 text-[#77706A]">{work.description}</p>
-                        <button type="button" onClick={() => setSelectedWork(work)} className="work-button">
-                          Ver trabajo
-                          <Icon name="arrow" className="h-4 w-4" />
-                        </button>
-                      </div>
-                    </article>
-                  ))}
+                <ChapterLabel number="Registros" text="Desarrollo de las evidencias" />
+                <h3 className="section-title mt-6">Lo que hicimos,<br /><span>lo que aprendimos.</span></h3>
+                <p className="mt-6 max-w-2xl leading-7 text-[#77706A]">Debajo de cada actividad registramos su objetivo, nombre, fecha, descripción y la reflexión que conecta el aprendizaje con nuestro futuro campo laboral.</p>
+                <div className="mt-12 space-y-7">
+                  {evidence.map((item) => <EvidenceCard key={item.number} {...item} />)}
                 </div>
               </div>
             </div>
@@ -423,11 +420,11 @@ export default function App() {
             <h2 id="work-modal-title" className="mt-2 text-3xl font-bold tracking-[-.04em]">{selectedWork.title}</h2>
             <p className="mt-4 text-sm leading-7 text-[#77706A]">{selectedWork.description}</p>
             <div className="mt-7 rounded-2xl bg-[#FFF4CE] p-5">
-              <p className="flex items-center gap-2 text-sm font-semibold"><Icon name="clock" className="h-4 w-4 text-[#B07E00]" />Disponible próximamente</p>
-              <p className="mt-2 text-xs leading-5 text-[#77706A]">Este botón se conectará más adelante con la página o documento correspondiente a este trabajo.</p>
+              <p className="flex items-center gap-2 text-sm font-semibold"><Icon name="clock" className="h-4 w-4 text-[#B07E00]" />Subpágina en preparación</p>
+              <p className="mt-2 text-xs leading-5 text-[#77706A]">Próximamente este acceso llevará a una subpágina con el objetivo, la reseña, la evidencia visual y la reflexión completa de la actividad.</p>
             </div>
             <button type="button" disabled className="mt-6 flex min-h-11 w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-[#E7E5E2] text-xs font-semibold text-[#9B9691]">
-              Abrir trabajo
+              Abrir subpágina
               <Icon name="arrow" className="h-4 w-4" />
             </button>
           </div>
