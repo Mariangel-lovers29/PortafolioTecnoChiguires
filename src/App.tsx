@@ -11,6 +11,7 @@ type IconName =
   | "clock"
   | "code"
   | "file"
+  | "folder"
   | "heart"
   | "light"
   | "menu"
@@ -31,6 +32,7 @@ function Icon({ name, className = "h-5 w-5" }: { name: IconName; className?: str
     clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
     code: <><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14" /></>,
     file: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6M8 13h8M8 17h6" /></>,
+    folder: <path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z" />,
     heart: <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />,
     light: <><path d="M9 18h6M10 22h4" /><path d="M8.5 14.5A7 7 0 1 1 15.5 14.5c-.9.7-1.5 1.5-1.5 2.5h-4c0-1-.6-1.8-1.5-2.5Z" /></>,
     menu: <><path d="M4 7h16M4 12h16M4 17h16" /></>,
@@ -126,27 +128,84 @@ const evidence = [
 const works = [
   {
     number: "01",
-    title: "Diagnóstico sociocrítico",
-    category: "Investigación",
-    description: "Análisis del contexto, las necesidades detectadas y la relación de PanQueo con su entorno social.",
-    icon: "search" as IconName,
+    title: "Conociendo PanQueo",
+    category: "Proyecto sociotecnológico",
+    description: "Presentación completa del proyecto, las actividades realizadas y los aprendizajes alcanzados por el equipo.",
+    icon: "folder" as IconName,
     color: "#FFE9A2",
+    complete: true,
   },
   {
     number: "02",
-    title: "Diseño de la propuesta",
-    category: "Documento creativo",
-    description: "Presentación visual del concepto, la identidad y las decisiones que orientan la solución tecnológica.",
-    icon: "light" as IconName,
+    title: "Actividad 02",
+    category: "Próxima evidencia",
+    description: "Espacio reservado para incorporar una nueva actividad realizada durante la sesión didáctica.",
+    icon: "folder" as IconName,
     color: "#DCE8F8",
+    complete: false,
   },
   {
     number: "03",
-    title: "Avance de PanQueo",
-    category: "Producto digital",
-    description: "Registro del progreso funcional de la aplicación y de los módulos construidos por el equipo.",
-    icon: "code" as IconName,
+    title: "Actividad 03",
+    category: "Próxima evidencia",
+    description: "Espacio reservado para incorporar una nueva actividad realizada durante la sesión didáctica.",
+    icon: "folder" as IconName,
     color: "#DFF1D7",
+    complete: false,
+  },
+  {
+    number: "04",
+    title: "Actividad 04",
+    category: "Próxima evidencia",
+    description: "Carpeta preparada para documentar su objetivo, reseña y reflexión de aprendizaje.",
+    icon: "folder" as IconName,
+    color: "#F9DDDF",
+    complete: false,
+  },
+  {
+    number: "05",
+    title: "Actividad 05",
+    category: "Próxima evidencia",
+    description: "Carpeta preparada para documentar su objetivo, reseña y reflexión de aprendizaje.",
+    icon: "folder" as IconName,
+    color: "#E7E0F3",
+    complete: false,
+  },
+  {
+    number: "06",
+    title: "Actividad 06",
+    category: "Próxima evidencia",
+    description: "Espacio reservado para una futura evidencia de Formación Sociocrítica III.",
+    icon: "folder" as IconName,
+    color: "#FFE9A2",
+    complete: false,
+  },
+  {
+    number: "07",
+    title: "Actividad 07",
+    category: "Próxima evidencia",
+    description: "Espacio reservado para una futura evidencia de Formación Sociocrítica III.",
+    icon: "folder" as IconName,
+    color: "#DCE8F8",
+    complete: false,
+  },
+  {
+    number: "08",
+    title: "Actividad 08",
+    category: "Próxima evidencia",
+    description: "Carpeta en preparación para agregar nuevos trabajos y aprendizajes del equipo.",
+    icon: "folder" as IconName,
+    color: "#DFF1D7",
+    complete: false,
+  },
+  {
+    number: "09",
+    title: "Actividad 09",
+    category: "Próxima evidencia",
+    description: "Carpeta en preparación para agregar nuevos trabajos y aprendizajes del equipo.",
+    icon: "folder" as IconName,
+    color: "#F9DDDF",
+    complete: false,
   },
 ];
 
@@ -330,37 +389,30 @@ export default function App() {
           <div className="portfolio-grid">
             <SectionAside number="05" title="Evidencias" note="Actividades y ejercicios" />
             <div className="portfolio-content">
-              <ChapterLabel number="Parte principal" text="Actividades de la sesión didáctica" />
-              <h2 className="section-title mt-6">Evidencias de nuestras<br /><span>actividades y ejercicios.</span></h2>
-              <p className="mt-6 max-w-3xl leading-7 text-[#77706A]">Esta es la sección central del portafolio. Las evidencias se organizan por temas y tipos de actividad; cada acceso abrirá una subpágina con el desarrollo completo del trabajo.</p>
+              <h2 className="section-title">Evidencias de nuestras<br /><span>actividades y ejercicios.</span></h2>
+              <p className="mt-6 max-w-3xl leading-7 text-[#77706A]">Las evidencias se organizan en nueve carpetas. La primera contiene la información completa de PanQueo y las demás quedarán disponibles a medida que avancemos en las próximas actividades.</p>
 
               <div className="mt-10 grid gap-4 md:grid-cols-3">
                 {works.map((work) => (
                   <article key={work.number} className="work-card">
                     <div className="work-card-visual" style={{ backgroundColor: work.color }}>
-                      <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/75"><Icon name={work.icon} className="h-5 w-5" /></span>
+                      <span className="folder-icon"><Icon name={work.icon} className="h-8 w-8" /></span>
                       <span className="text-4xl font-bold text-black/[.06]">{work.number}</span>
                     </div>
                     <div className="p-5">
-                      <p className="text-[9px] font-semibold uppercase tracking-[.14em] text-[#638DC9]">Tipo de actividad · {work.category}</p>
+                      <div className="flex items-center justify-between gap-3">
+                        <p className="text-[9px] font-semibold uppercase tracking-[.14em] text-[#638DC9]">{work.category}</p>
+                        <span className={`rounded-full px-2.5 py-1 text-[8px] font-bold uppercase tracking-[.08em] ${work.complete ? "bg-[#DDF1D4] text-[#497D33]" : "bg-[#F0EEEB] text-[#8D8781]"}`}>{work.complete ? "Disponible" : "En desarrollo"}</span>
+                      </div>
                       <h3 className="mt-2 text-lg font-semibold">{work.title}</h3>
                       <p className="mt-3 text-xs leading-6 text-[#77706A]">{work.description}</p>
                       <button type="button" onClick={() => setSelectedWork(work)} className="work-button">
-                        Ir a la evidencia
+                        {work.complete ? "Abrir subpágina" : "Ver carpeta"}
                         <Icon name="arrow" className="h-4 w-4" />
                       </button>
                     </div>
                   </article>
                 ))}
-              </div>
-
-              <div className="works-section">
-                <ChapterLabel number="Registros" text="Desarrollo de las evidencias" />
-                <h3 className="section-title mt-6">Lo que hicimos,<br /><span>lo que aprendimos.</span></h3>
-                <p className="mt-6 max-w-2xl leading-7 text-[#77706A]">Debajo de cada actividad registramos su objetivo, nombre, fecha, descripción y la reflexión que conecta el aprendizaje con nuestro futuro campo laboral.</p>
-                <div className="mt-12 space-y-7">
-                  {evidence.map((item) => <EvidenceCard key={item.number} {...item} />)}
-                </div>
               </div>
             </div>
           </div>
@@ -409,7 +461,7 @@ export default function App() {
 
       {selectedWork && (
         <div className="modal-backdrop" role="presentation" onMouseDown={() => setSelectedWork(null)}>
-          <div className="work-modal" role="dialog" aria-modal="true" aria-labelledby="work-modal-title" onMouseDown={(event) => event.stopPropagation()}>
+          <div className={`work-modal ${selectedWork.complete ? "work-modal-complete" : ""}`} role="dialog" aria-modal="true" aria-labelledby="work-modal-title" onMouseDown={(event) => event.stopPropagation()}>
             <button type="button" aria-label="Cerrar vista previa" onClick={() => setSelectedWork(null)} className="modal-close">
               <Icon name="x" className="h-4 w-4" />
             </button>
@@ -419,14 +471,29 @@ export default function App() {
             <p className="mt-7 text-[10px] font-semibold uppercase tracking-[.15em] text-[#638DC9]">{selectedWork.category}</p>
             <h2 id="work-modal-title" className="mt-2 text-3xl font-bold tracking-[-.04em]">{selectedWork.title}</h2>
             <p className="mt-4 text-sm leading-7 text-[#77706A]">{selectedWork.description}</p>
-            <div className="mt-7 rounded-2xl bg-[#FFF4CE] p-5">
-              <p className="flex items-center gap-2 text-sm font-semibold"><Icon name="clock" className="h-4 w-4 text-[#B07E00]" />Subpágina en preparación</p>
-              <p className="mt-2 text-xs leading-5 text-[#77706A]">Próximamente este acceso llevará a una subpágina con el objetivo, la reseña, la evidencia visual y la reflexión completa de la actividad.</p>
-            </div>
-            <button type="button" disabled className="mt-6 flex min-h-11 w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-[#E7E5E2] text-xs font-semibold text-[#9B9691]">
-              Abrir subpágina
-              <Icon name="arrow" className="h-4 w-4" />
-            </button>
+            {selectedWork.complete ? (
+              <div className="mt-10">
+                <div className="border-t border-black/10 pt-8">
+                  <ChapterLabel number="Evidencia 01" text="Lo que hicimos, lo que aprendimos" />
+                  <h3 className="mt-5 text-2xl font-bold tracking-[-.04em]">PanQueo: del análisis a la solución</h3>
+                  <p className="mt-4 text-sm leading-7 text-[#77706A]">Esta subpágina reúne las principales actividades desarrolladas por Tecno Chigüires en torno al proyecto PanQueo.</p>
+                </div>
+                <div className="mt-8 space-y-6">
+                  {evidence.map((item) => <EvidenceCard key={item.number} {...item} />)}
+                </div>
+              </div>
+            ) : (
+              <>
+                <div className="mt-7 rounded-2xl bg-[#FFF4CE] p-5">
+                  <p className="flex items-center gap-2 text-sm font-semibold"><Icon name="clock" className="h-4 w-4 text-[#B07E00]" />Carpeta en desarrollo</p>
+                  <p className="mt-2 text-xs leading-5 text-[#77706A]">Aquí se agregará próximamente el objetivo, la reseña, la fecha y la reflexión completa de esta actividad.</p>
+                </div>
+                <button type="button" disabled className="mt-6 flex min-h-11 w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-[#E7E5E2] text-xs font-semibold text-[#9B9691]">
+                  Contenido próximamente
+                  <Icon name="clock" className="h-4 w-4" />
+                </button>
+              </>
+            )}
           </div>
         </div>
       )}

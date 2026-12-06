@@ -227,12 +227,6 @@
     box-shadow: 0 14px 45px rgba(64, 63, 63, 0.05);
   }
 
-  .works-section {
-    margin-top: 70px;
-    padding-top: 55px;
-    border-top: 1px solid rgba(64, 63, 63, 0.12);
-  }
-
   .work-card {
     overflow: hidden;
     border: 1px solid rgba(64, 63, 63, 0.09);
@@ -253,6 +247,17 @@
     align-items: flex-start;
     justify-content: space-between;
     padding: 20px;
+  }
+
+  .folder-icon {
+    display: grid;
+    width: 64px;
+    height: 52px;
+    place-items: center;
+    border-radius: 8px 12px 12px 12px;
+    color: #403f3f;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 7px 20px rgba(64, 63, 63, 0.07);
   }
 
   .work-button {
@@ -295,6 +300,12 @@
     background: white;
     box-shadow: 0 30px 90px rgba(0, 0, 0, 0.25);
     animation: modal-in 180ms ease-out;
+  }
+
+  .work-modal-complete {
+    max-width: 920px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
   }
 
   .modal-close {
