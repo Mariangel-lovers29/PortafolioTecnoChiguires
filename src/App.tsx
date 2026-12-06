@@ -10,8 +10,10 @@ type IconName =
   | "chevron"
   | "clock"
   | "code"
+  | "external"
   | "file"
   | "folder"
+  | "github"
   | "heart"
   | "light"
   | "menu"
@@ -31,8 +33,10 @@ function Icon({ name, className = "h-5 w-5" }: { name: IconName; className?: str
     chevron: <path d="m9 18 6-6-6-6" />,
     clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
     code: <><path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14" /></>,
+    external: <><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></>,
     file: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6M8 13h8M8 17h6" /></>,
     folder: <path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z" />,
+    github: <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />,
     heart: <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />,
     light: <><path d="M9 18h6M10 22h4" /><path d="M8.5 14.5A7 7 0 1 1 15.5 14.5c-.9.7-1.5 1.5-1.5 2.5h-4c0-1-.6-1.8-1.5-2.5Z" /></>,
     menu: <><path d="M4 7h16M4 12h16M4 17h16" /></>,
@@ -86,42 +90,155 @@ const team = [
   { name: "Yeismar Ruiz", initials: "YR", description: "Participa en la investigación sociocrítica y en la conexión de la solución con su contexto de aplicación.", focus: "Enfoque sociocrítico" },
 ];
 
-const evidence = [
+type EvidenceImage = {
+  src: string;
+  caption: string;
+};
+
+type EvidenceItem = {
+  number: string;
+  phaseGroup: "analysis" | "engineering";
+  type: string;
+  title: string;
+  date: string;
+  objective: string;
+  description: string;
+  reflection: string;
+  application: string;
+  icon: IconName;
+  color: string;
+  images?: EvidenceImage[];
+};
+
+const evidence: EvidenceItem[] = [
   {
     number: "01",
-    type: "Diagnóstico",
-    title: "Levantamiento de información",
-    date: "Fecha por agregar",
-    objective: "Identificar las necesidades, dificultades y oportunidades presentes en la gestión cotidiana del emprendimiento.",
-    description: "Entrevistas, observación del proceso y organización de los hallazgos relacionados con pedidos, producción, inventario y ventas.",
-    reflection: "Aprendimos que una solución tecnológica debe partir de escuchar y comprender a sus usuarios antes de definir funcionalidades.",
-    application: "En el campo laboral, esta práctica permite diseñar productos pertinentes y reducir decisiones basadas en suposiciones.",
-    icon: "search" as IconName,
+    phaseGroup: "analysis",
+    type: "Fase 1 · Diagnóstico e Innovación Social",
+    title: "Levantamiento de Requerimientos y Marco Normativo",
+    date: "Mayo – Junio 2026",
+    objective: "Analizar críticamente la realidad operativa de Inversiones Dulsal Johanel C.A. y formalizar los requerimientos y reglas del sistema antes de construir la solución.",
+    description: "Elaboración del Documento Maestro (v11) bajo IEEE 830 e ISO/IEC 25010: 8 Requisitos Funcionales (RF-01 a RF-08), 6 No Funcionales, marco legal venezolano (CRBV Art. 110, LOCTI y Ley Especial contra Delitos Informáticos) y enfoque ágil Scrum/Kanban.",
+    reflection: "Aprendimos que innovar con sentido sociocrítico exige escuchar el entorno real de cocina y cuestionar soluciones genéricas que ignoran las condiciones locales.",
+    application: "En el campo laboral, levantar requisitos formales bajo IEEE 830 e ISO 25010 evita retrabajos costosos y alinea al cliente con el equipo técnico.",
+    icon: "search",
     color: "#FFE9A2",
   },
   {
     number: "02",
-    type: "Diseño UX/UI",
-    title: "Prototipo e identidad de PanQueo",
-    date: "Fecha por agregar",
-    objective: "Transformar las necesidades detectadas en una experiencia digital clara, accesible y coherente con el negocio.",
-    description: "Creación de flujos, pantallas, componentes y guía visual para representar el funcionamiento esperado de la aplicación.",
-    reflection: "Comprendimos que el diseño no es solo apariencia: también organiza información, guía acciones y facilita el trabajo.",
-    application: "Podemos aplicar este proceso en sistemas reales para mejorar usabilidad, adopción y consistencia de marca.",
-    icon: "light" as IconName,
+    phaseGroup: "analysis",
+    type: "Fase 2 · Modelado de Datos 3FN",
+    title: "Diseño de Base de Datos Relacional y Diagrama ER",
+    date: "Junio – Octubre 2026",
+    objective: "Diseñar una arquitectura de datos normalizada en Tercera Forma Normal (3FN) para garantizar trazabilidad por lotes perecederos e historial cambiario.",
+    description: "Modelado de 16 entidades relacionales en PostgreSQL (ingredientes, lotes con vencimiento, recetas/productos, pedidos, clientes, tasas BCV USD/EUR, sesiones y auditoría) con migraciones Sequelize e integridad referencial.",
+    reflection: "Comprendimos por qué un inventario de alimentos no puede reducirse a un contador simple: requiere lotes con caducidad y auditoría para proteger recursos.",
+    application: "El diseño relacional 3FN y las migraciones versionadas son clave en sistemas empresariales (ERP, alimentos, retail) donde la integridad de datos es crítica.",
+    icon: "box",
     color: "#DCE8F8",
+    images: [
+      {
+        src: "/images/diagrama-er.png",
+        caption: "Diagrama Entidad-Relación de PanQueo (esquema normalizado en 3FN)",
+      },
+    ],
   },
   {
     number: "03",
-    type: "Desarrollo",
-    title: "Construcción de los módulos",
-    date: "Fecha por agregar",
-    objective: "Implementar progresivamente las herramientas principales para administrar las operaciones del emprendimiento.",
-    description: "Desarrollo y validación de módulos para pedidos, producción, inventario, ventas y visualización de información.",
-    reflection: "Fortalecimos la planificación, la resolución de problemas y la colaboración necesaria para construir un producto funcional.",
-    application: "Estas competencias son transferibles a equipos de desarrollo de software y proyectos tecnológicos multidisciplinarios.",
-    icon: "code" as IconName,
+    phaseGroup: "engineering",
+    type: "Fase 3 · Backend API REST y Seguridad",
+    title: "Lógica Transaccional FIFO/FEFO, MFA y 138/138 Pruebas",
+    date: "14 de octubre – 2 de noviembre de 2026",
+    objective: "Construir una API REST modular y segura que ejecute descuentos atómicos por vencimiento (FIFO/FEFO), sincronice tasas BCV y proteja los accesos.",
+    description: "Servidor Node.js + Express + Sequelize con 10 controladores, 16 modelos, FIFOService transaccional e idempotente, sincronización automática BCV (USD y EUR), endurecimiento de autenticación (cookies httpOnly, MFA TOTP, roles) y 138/138 pruebas en Jest.",
+    reflection: "Aprendimos la importancia de las transacciones ACID, la seguridad de sesiones y las pruebas automatizadas para evitar mermas y vulnerabilidades.",
+    application: "Encapsular reglas de negocio en servicios transaccionales respaldados por suites de pruebas reduce fallos en producción dentro de equipos backend.",
+    icon: "code",
     color: "#DFF1D7",
+  },
+  {
+    number: "04",
+    phaseGroup: "engineering",
+    type: "Fase 4 · App Web e Identidad Visual",
+    title: "Interfaz Web Responsiva, Modo Oscuro y Bimoneda BCV",
+    date: "17 de octubre – 2 de noviembre de 2026",
+    objective: "Desarrollar una aplicación web usable en cocina y escritorio que integre la identidad PanQueo, cálculo bimoneda (Bs./USD/EUR) y reportes de gestión.",
+    description: "Aplicación web conectada al backend real con shell de escritorio, modo claro y oscuro, selector bimoneda BCV (Dual $ / Bs. con tasa USD y EUR en vivo), inventario FEFO por lotes, productos con costo neto, reportes y calculadora de precios.",
+    reflection: "Descubrimos que innovar en UX/UI significa adaptar el sistema a la realidad económica (bimoneda) y operativa (contraste claro/oscuro, feedback ágil) del usuario.",
+    application: "Saber construir interfaces accesibles conectadas a APIs reales y adaptadas al comercio local aporta valor inmediato en proyectos web latinoamericanos.",
+    icon: "light",
+    color: "#F9DDDF",
+    images: [
+      {
+        src: "/images/panqueo-web-dashboard.png",
+        caption: "PanQueo Web — Dashboard con KPIs y tasas BCV en vivo (USD / EUR)",
+      },
+      {
+        src: "/images/panqueo-web-inventario-dark.png",
+        caption: "PanQueo Web — Módulo de Inventario y Lotes en Modo Oscuro",
+      },
+    ],
+  },
+  {
+    number: "05",
+    phaseGroup: "engineering",
+    type: "Fase 5 · App Móvil y Continuidad",
+    title: "Aplicación Móvil Multiplataforma (Expo) y Contexto Vivo",
+    date: "14 de octubre – 2 de noviembre de 2026",
+    objective: "Estructurar la experiencia móvil multiplataforma para agilizar consultas en planta y documentar decisiones para continuidad del equipo.",
+    description: "Aplicación móvil en React Native + Expo SDK 58 con 26 pantallas en 8 módulos homologados con la web (incluyendo inventario, alertas de vencimiento < 7 días, pedidos y seguridad), respaldada por INFORME_TECNICO.md y README.md.",
+    reflection: "Entendimos que la innovación sostenible depende tanto de la tecnología móvil como de la comunicación clara y la documentación técnica entre integrantes.",
+    application: "El dominio de React Native/Expo junto con prácticas profesionales de handoff permite mantener y escalar productos en equipos multidisciplinarios.",
+    icon: "file",
+    color: "#E7E0F3",
+    images: [
+      {
+        src: "/images/panqueo-movil-dashboard.png",
+        caption: "Prototipo Móvil — Pantalla de inicio y módulos principales",
+      },
+      {
+        src: "/images/panqueo-movil-alertas.png",
+        caption: "Prototipo Móvil — Alertas preventivas de productos por vencer",
+      },
+    ],
+  },
+];
+
+const panqueoGallery = [
+  {
+    title: "App Web — Dashboard bimoneda BCV",
+    subtitle: "KPIs en tiempo real, producción activa y tasas USD/EUR sincronizadas",
+    src: "/images/panqueo-web-dashboard.png",
+  },
+  {
+    title: "App Web — Inventario y Lotes (Modo Oscuro)",
+    subtitle: "Control de stock mínimo, filtros por lote y alertas visuales",
+    src: "/images/panqueo-web-inventario-dark.png",
+  },
+  {
+    title: "Prototipo Móvil — Panel principal",
+    subtitle: "Diseño optimizado para uso ágil en entorno de cocina",
+    src: "/images/panqueo-movil-dashboard.png",
+  },
+  {
+    title: "Prototipo Móvil — Alertas de vencimiento",
+    subtitle: "Seguimiento preventivo para lotes próximos a caducar (< 7 días)",
+    src: "/images/panqueo-movil-alertas.png",
+  },
+  {
+    title: "Diagrama Entidad-Relación (3FN)",
+    subtitle: "Arquitectura relacional para trazabilidad FIFO/FEFO y bimoneda",
+    src: "/images/diagrama-er.png",
+  },
+  {
+    title: "Ícono oficial de PanQueo",
+    subtitle: "Identidad visual de marca (#ffc107 / #785900)",
+    src: "/images/panqueo-icono.png",
+  },
+  {
+    title: "Sparkle (Mascota PanQueo)",
+    subtitle: "Acompañamiento cercano y amigable en interfaz",
+    src: "/images/sparkle.png",
   },
 ];
 
@@ -129,8 +246,8 @@ const works = [
   {
     number: "01",
     title: "Conociendo PanQueo",
-    category: "Proyecto sociotecnológico",
-    description: "Presentación completa del proyecto, las actividades realizadas y los aprendizajes alcanzados por el equipo.",
+    category: "Base del proyecto · 5 Fases",
+    description: "Las 5 fases reales de PanQueo (Requerimientos, BD 3FN, Backend FIFO, App Web y Móvil) integradas con la temática de innovación.",
     icon: "folder" as IconName,
     color: "#FFE9A2",
     complete: true,
@@ -219,6 +336,20 @@ const phases = [
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedWork, setSelectedWork] = useState<(typeof works)[number] | null>(null);
+  const [evidenceFilter, setEvidenceFilter] = useState<"all" | "panqueo" | "fsc">("all");
+  const [modalTab, setModalTab] = useState<"all" | "analysis" | "engineering" | "gallery">("all");
+
+  const filteredWorks = works.filter((work) => {
+    if (evidenceFilter === "panqueo") return work.complete;
+    if (evidenceFilter === "fsc") return !work.complete;
+    return true;
+  });
+
+  const filteredEvidence = evidence.filter((item) => {
+    if (modalTab === "analysis") return item.phaseGroup === "analysis";
+    if (modalTab === "engineering") return item.phaseGroup === "engineering";
+    return true;
+  });
 
   return (
     <div className="min-h-screen overflow-hidden bg-[#FAF9F6] text-[#403F3F]">
@@ -254,10 +385,10 @@ export default function App() {
                   <p className="mt-1 max-w-md text-[11px] font-semibold uppercase leading-5 tracking-[.12em] text-[#5F5A55]">Universidad Nacional Experimental de las Telecomunicaciones e Informática</p>
                 </div>
               </div>
-              <p className="mb-4 text-sm font-semibold text-[#638DC9]">Formación Sociocrítica III</p>
+              <p className="mb-4 text-sm font-semibold text-[#638DC9]">Formación Sociocrítica III · Temática: La Innovación</p>
               <h1 className="cover-title">PanQueo</h1>
-              <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-tight tracking-[-.04em] sm:text-5xl">Tecnología que organiza ideas y <span className="text-[#F9B60A]">hornea futuro.</span></h2>
-              <p className="mt-7 max-w-lg text-base leading-7 text-[#746F6B]">Portafolio de evidencias sobre el diseño y desarrollo de un sistema para la gestión de producción y ventas de repostería.</p>
+              <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-tight tracking-[-.04em] sm:text-5xl">Innovación sociotecnológica que organiza ideas y <span className="text-[#F9B60A]">hornea futuro.</span></h2>
+              <p className="mt-7 max-w-lg text-base leading-7 text-[#746F6B]">Portafolio académico de Tecno Chigüires sobre la innovación, el análisis sociocrítico y las evidencias construidas en torno a nuestro proyecto PanQueo.</p>
               <a href="#indice" className="primary-button mt-9">Explorar portafolio <Icon name="arrow" className="h-4 w-4" /></a>
             </div>
 
@@ -270,6 +401,7 @@ export default function App() {
                 <p className="cover-label">Datos académicos</p>
                 <DataRow label="Institución" value="UNETI" />
                 <DataRow label="Unidad curricular" value="Formación Sociocrítica III" />
+                <DataRow label="Temática" value="La Innovación" />
                 <DataRow label="Profesor" value="Reinaldo Leones" />
                 <DataRow label="Equipo" value="Tecno Chigüires" />
                 <DataRow label="Fecha" value="7 de diciembre de 2026" />
@@ -310,12 +442,12 @@ export default function App() {
           <div className="portfolio-grid">
             <SectionAside number="01" title="Introducción" note="Punto de partida" />
             <div className="portfolio-content">
-              <p className="lead-text">Este portafolio documenta el recorrido de nuestro equipo durante la creación de PanQueo: desde la comprensión del problema hasta el diseño y desarrollo de una solución tecnológica.</p>
+              <p className="lead-text">Este portafolio reúne el recorrido académico y sociocrítico de Tecno Chigüires, articulando las actividades de Formación Sociocrítica III y la temática de la innovación con nuestro proyecto base: PanQueo.</p>
               <div className="mt-10 grid gap-5 md:grid-cols-2">
-                <InfoBlock icon="target" title="Objetivo del portafolio" text="Presentar, desde la unidad curricular Formación Sociocrítica III, un avance creativo y crítico de nuestro proyecto PanQueo, mostrando su evolución, sus aportes y la reflexión construida por el equipo." />
-                <InfoBlock icon="people" title="Presentación del equipo" text="Somos Samuel, Roiner, Mariangel, Fabiana y Yeismar: cinco estudiantes de la UNETI que, como Tecno Chigüires, combinamos investigación, creatividad y desarrollo para construir una propuesta útil." />
+                <InfoBlock icon="target" title="Objetivo del portafolio" text="Documentar y evaluar de forma crítica y creativa las evidencias de aprendizaje generadas en Formación Sociocrítica III, mostrando cómo la innovación tecnológica y social toma forma en nuestro proyecto PanQueo." />
+                <InfoBlock icon="people" title="Presentación del equipo" text="Somos Samuel, Roiner, Mariangel, Fabiana y Yeismar: cinco estudiantes de la UNETI que, como Tecno Chigüires, integramos pensamiento sociocrítico, innovación y desarrollo de software con sentido comunitario." />
               </div>
-              <blockquote className="portfolio-quote">“No documentamos únicamente el resultado: registramos cómo cada decisión nos ayudó a aprender y mejorar.”</blockquote>
+              <blockquote className="portfolio-quote">“Innovar desde una mirada sociocrítica significa transformar realidades concretas escuchando a las personas y aprendiendo de cada proceso.”</blockquote>
             </div>
           </div>
         </section>
@@ -348,14 +480,14 @@ export default function App() {
           <div className="portfolio-grid">
             <SectionAside number="03" title="El proyecto" note="Contexto y propósito" />
             <div className="portfolio-content">
-              <ChapterLabel number="PST III" text="PanQueo" />
-              <h2 className="section-title mt-6">Una respuesta digital a una <span>necesidad real.</span></h2>
-              <p className="mt-7 max-w-3xl text-base leading-8 text-[#716C67]">PanQueo es un sistema de gestión para pequeños emprendimientos de repostería. Centraliza información que suele estar dispersa y facilita el seguimiento de pedidos, la planificación de la producción, el control del inventario y el registro de ventas.</p>
+              <ChapterLabel number="PST III · Innovación" text="Proyecto base: PanQueo" />
+              <h2 className="section-title mt-6">Innovación digital aplicada a una <span>necesidad real.</span></h2>
+              <p className="mt-7 max-w-3xl text-base leading-8 text-[#716C67]">PanQueo nace vinculado al emprendimiento repostero Inversiones Dulsal Johanel C.A. como una propuesta de innovación sociotecnológica: sustituye registros manuales dispersos por un sistema que controla lotes perecederos (FIFO/FEFO), planifica producción, maneja cálculos bimoneda (Bs./USD) y protege la sostenibilidad del negocio, en sintonía con el marco de ciencia e innovación nacional (CRBV Art. 110 y LOCTI).</p>
 
               <div className="mt-12 grid gap-4 sm:grid-cols-3">
-                <ProjectCard icon="search" label="Situación detectada" title="Procesos manuales" text="Información fragmentada que dificulta el control de las operaciones." color="#FFE9A2" />
-                <ProjectCard icon="light" label="Propuesta" title="Gestión centralizada" text="Una experiencia sencilla que reúne tareas y datos en un solo lugar." color="#DCE8F8" />
-                <ProjectCard icon="heart" label="Impacto esperado" title="Más tiempo para crecer" text="Menos carga operativa y mejores decisiones para el emprendimiento." color="#DFF1D7" />
+                <ProjectCard icon="search" label="Situación detectada" title="Procesos manuales" text="Pérdidas por insumos próximos a vencer y registros dispersos en cocina y ventas." color="#FFE9A2" />
+                <ProjectCard icon="light" label="Innovación propuesta" title="Trazabilidad inteligente" text="Gestión unificada web y móvil con alertas de vencimiento y conversión bimoneda." color="#DCE8F8" />
+                <ProjectCard icon="heart" label="Impacto socioproductivo" title="Autonomía y crecimiento" text="Reducción de mermas, mejores decisiones y tecnología accesible para el emprendimiento." color="#DFF1D7" />
               </div>
 
               <div className="objective-panel">
@@ -390,10 +522,33 @@ export default function App() {
             <SectionAside number="05" title="Evidencias" note="Actividades y ejercicios" />
             <div className="portfolio-content">
               <h2 className="section-title">Evidencias de nuestras<br /><span>actividades y ejercicios.</span></h2>
-              <p className="mt-6 max-w-3xl leading-7 text-[#77706A]">Las evidencias se organizan en nueve carpetas. La primera contiene la información completa de PanQueo y las demás quedarán disponibles a medida que avancemos en las próximas actividades.</p>
+              <p className="mt-6 max-w-3xl leading-7 text-[#77706A]">Las evidencias se organizan en nueve carpetas: la primera reúne la base del proyecto PanQueo y su enfoque de innovación, mientras que las carpetas 02 a 09 recibirán las actividades y ejercicios de Formación Sociocrítica III.</p>
 
-              <div className="mt-10 grid gap-4 md:grid-cols-3">
-                {works.map((work) => (
+              <div className="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Filtrar carpetas de evidencias">
+                {[
+                  ["all", "Todas (09)"],
+                  ["panqueo", "Base PanQueo (01)"],
+                  ["fsc", "Actividades FSC III (08)"],
+                ].map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    role="tab"
+                    aria-selected={evidenceFilter === key}
+                    onClick={() => setEvidenceFilter(key as "all" | "panqueo" | "fsc")}
+                    className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
+                      evidenceFilter === key
+                        ? "bg-[#403F3F] text-white shadow-sm"
+                        : "bg-[#EFECE6] text-[#6E6863] hover:bg-[#FFE9A2] hover:text-[#403F3F]"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="mt-8 grid gap-4 md:grid-cols-3">
+                {filteredWorks.map((work) => (
                   <article key={work.number} className="work-card">
                     <div className="work-card-visual" style={{ backgroundColor: work.color }}>
                       <span className="folder-icon"><Icon name={work.icon} className="h-8 w-8" /></span>
@@ -406,7 +561,14 @@ export default function App() {
                       </div>
                       <h3 className="mt-2 text-lg font-semibold">{work.title}</h3>
                       <p className="mt-3 text-xs leading-6 text-[#77706A]">{work.description}</p>
-                      <button type="button" onClick={() => setSelectedWork(work)} className="work-button">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setModalTab("all");
+                          setSelectedWork(work);
+                        }}
+                        className="work-button"
+                      >
                         {work.complete ? "Abrir subpágina" : "Ver carpeta"}
                         <Icon name="arrow" className="h-4 w-4" />
                       </button>
@@ -422,8 +584,8 @@ export default function App() {
           <div className="portfolio-grid">
             <SectionAside number="06" title="Aprendizajes" note="Reflexión integradora" dark />
             <div className="portfolio-content">
-              <h2 className="section-title text-white">Crecimos con cada<br /><span className="text-[#FFE9A2]">decisión y desafío.</span></h2>
-              <p className="mt-7 max-w-3xl text-lg leading-8 text-white/70">PST III nos permitió integrar conocimientos técnicos con habilidades de investigación, comunicación y trabajo colaborativo. Aprendimos que la tecnología adquiere valor cuando se construye desde el contexto y en diálogo con las personas.</p>
+              <h2 className="section-title text-white">Innovar con sentido crítico,<br /><span className="text-[#FFE9A2]">aprender en equipo.</span></h2>
+              <p className="mt-7 max-w-3xl text-lg leading-8 text-white/70">Formación Sociocrítica III, junto con la temática de la innovación y el proyecto PanQueo, nos permitió comprender que innovar no consiste solo en programar herramientas nuevas, sino en transformar procesos reales con pertinencia social, ética y rigor técnico.</p>
               <div className="mt-12 grid gap-4 sm:grid-cols-3">
                 <LearningCard icon="people" title="Trabajo colaborativo" text="Distribuir responsabilidades, comunicar avances y construir acuerdos." />
                 <LearningCard icon="code" title="Pensamiento técnico" text="Convertir necesidades en requisitos, interfaces y funcionalidades." />
@@ -443,9 +605,9 @@ export default function App() {
             <div className="portfolio-content">
               <div className="conclusion-panel">
                 <Cupcake className="h-16 w-16" />
-                <h2 className="mt-8 max-w-3xl text-4xl font-bold leading-tight tracking-[-.05em] sm:text-6xl">Cuando la tecnología escucha, las buenas ideas <span className="text-[#F9B60A]">crecen.</span></h2>
-                <p className="mt-7 max-w-2xl text-base leading-8 text-[#756F69]">Este espacio queda preparado para incorporar la conclusión final del equipo: síntesis de resultados, alcance logrado, dificultades superadas y próximos pasos de PanQueo.</p>
-                <div className="mt-10 inline-flex items-center gap-3 rounded-full bg-white px-5 py-3 text-xs font-semibold shadow-sm"><Icon name="file" className="h-4 w-4 text-[#F9B60A]" />Contenido final por completar</div>
+                <h2 className="mt-8 max-w-3xl text-4xl font-bold leading-tight tracking-[-.05em] sm:text-6xl">Innovar desde la realidad local hace que las ideas <span className="text-[#F9B60A]">trasciendan.</span></h2>
+                <p className="mt-7 max-w-2xl text-base leading-8 text-[#756F69]">Este portafolio demuestra cómo el equipo Tecno Chigüires articula la reflexión de Formación Sociocrítica III —centrada en la innovación— con la base práctica del proyecto PanQueo. Al vincular análisis social, diseño centrado en el usuario y tecnología adaptada a Inversiones Dulsal Johanel C.A., confirmamos que la verdadera innovación informática nace de escuchar el entorno y aportar soluciones sostenibles, quedando abiertas las carpetas 02 a 09 para seguir documentando las próximas actividades académicas.</p>
+                <div className="mt-10 inline-flex items-center gap-3 rounded-full bg-white px-5 py-3 text-xs font-semibold shadow-sm"><Icon name="check" className="h-4 w-4 text-[#84BF63]" />Portafolio activo · Formación Sociocrítica III</div>
               </div>
             </div>
           </div>
@@ -455,7 +617,7 @@ export default function App() {
       <footer className="bg-[#403F3F] px-5 py-9 text-white sm:px-8">
         <div className="mx-auto flex max-w-[1180px] flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2"><Cupcake className="h-9 w-9" /><div><p className="font-semibold text-[#F9B60A]">PanQueo</p><p className="text-[10px] text-white/40">Portafolio PST III</p></div></div>
-          <p className="text-xs text-white/40">Formación Sociocrítica III · Tecno Chigüires · UNETI · 7 de diciembre de 2026</p>
+          <p className="text-xs text-white/40">Formación Sociocrítica III · Innovación · Tecno Chigüires · UNETI · 7 de diciembre de 2026</p>
         </div>
       </footer>
 
@@ -472,15 +634,92 @@ export default function App() {
             <h2 id="work-modal-title" className="mt-2 text-3xl font-bold tracking-[-.04em]">{selectedWork.title}</h2>
             <p className="mt-4 text-sm leading-7 text-[#77706A]">{selectedWork.description}</p>
             {selectedWork.complete ? (
-              <div className="mt-10">
-                <div className="border-t border-black/10 pt-8">
-                  <ChapterLabel number="Evidencia 01" text="Lo que hicimos, lo que aprendimos" />
-                  <h3 className="mt-5 text-2xl font-bold tracking-[-.04em]">PanQueo: del análisis a la solución</h3>
-                  <p className="mt-4 text-sm leading-7 text-[#77706A]">Esta subpágina reúne las principales actividades desarrolladas por Tecno Chigüires en torno al proyecto PanQueo.</p>
+              <div className="mt-8">
+                <div className="flex flex-col gap-4 rounded-2xl border border-black/[.08] bg-[#FFF9E6] p-5 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-center gap-4">
+                    <img src="/images/panqueo-icono.png" alt="Ícono PanQueo" className="h-14 w-14 rounded-2xl bg-white object-contain p-2 shadow-sm" />
+                    <div>
+                      <ChapterLabel number="Evidencia 01" text="Innovación aplicada · PanQueo" />
+                      <h3 className="mt-2 text-xl font-bold tracking-[-.03em]">PanQueo: 5 fases reales de innovación</h3>
+                      <p className="mt-1 text-xs text-[#77706A]">Inversiones Dulsal Johanel C.A. · Formación Sociocrítica III</p>
+                    </div>
+                  </div>
+                  <img src="/images/sparkle.png" alt="Sparkle mascota de PanQueo" className="h-16 w-16 self-end object-contain sm:self-center" />
                 </div>
-                <div className="mt-8 space-y-6">
-                  {evidence.map((item) => <EvidenceCard key={item.number} {...item} />)}
+
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <a
+                    href="https://github.com/IamRevan/PST-app-Chigui"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-3 rounded-2xl bg-[#403F3F] px-5 py-3.5 text-xs font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#2f2e2e]"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Icon name="github" className="h-4 w-4 text-[#F9B60A]" />
+                      Repositorio PanQueo en GitHub
+                    </span>
+                    <Icon name="external" className="h-4 w-4 text-white/60" />
+                  </a>
+                  <a
+                    href="https://drive.google.com/drive/folders/1--nXohFmCarlfZzDHUJFofW82H6OgBtR?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-3 rounded-2xl bg-[#FFE9A2] px-5 py-3.5 text-xs font-semibold text-[#403F3F] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#ffe180]"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Icon name="folder" className="h-4 w-4 text-[#75590E]" />
+                      Carpeta de Documentos (Drive)
+                    </span>
+                    <Icon name="external" className="h-4 w-4 text-[#75590E]/70" />
+                  </a>
                 </div>
+
+                <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Pestañas internas de PanQueo">
+                  {[
+                    ["all", "Todas las fases (05)"],
+                    ["analysis", "Análisis y BD (01–02)"],
+                    ["engineering", "Ingeniería y Apps (03–05)"],
+                    ["gallery", "Galería visual (07)"],
+                  ].map(([key, label]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      role="tab"
+                      aria-selected={modalTab === key}
+                      onClick={() => setModalTab(key as "all" | "analysis" | "engineering" | "gallery")}
+                      className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
+                        modalTab === key
+                          ? "bg-[#403F3F] text-white shadow-sm"
+                          : "bg-[#F2EFE9] text-[#6E6863] hover:bg-[#FFE9A2] hover:text-[#403F3F]"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+
+                {modalTab === "gallery" ? (
+                  <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                    {panqueoGallery.map((media, idx) => (
+                      <figure
+                        key={media.title}
+                        className={`overflow-hidden rounded-2xl border border-black/[.08] bg-[#FAF9F6] ${idx === panqueoGallery.length - 1 ? "sm:col-span-2" : ""}`}
+                      >
+                        <div className="flex items-center justify-center bg-white p-5">
+                          <img src={media.src} alt={media.title} className="max-h-72 w-auto rounded-xl object-contain" />
+                        </div>
+                        <figcaption className="border-t border-black/[.06] px-5 py-4">
+                          <p className="text-sm font-semibold">{media.title}</p>
+                          <p className="mt-1 text-xs text-[#77706A]">{media.subtitle}</p>
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="mt-6 space-y-6">
+                    {filteredEvidence.map((item) => <EvidenceCard key={item.number} {...item} />)}
+                  </div>
+                )}
               </div>
             ) : (
               <>
@@ -521,7 +760,7 @@ function ProjectCard({ icon, label, title, text, color }: { icon: IconName; labe
   return <article className="project-card" style={{ backgroundColor: color }}><Icon name={icon} className="h-6 w-6" /><p className="mt-12 text-[10px] font-semibold uppercase tracking-[.12em] opacity-60">{label}</p><h3 className="mt-2 text-xl font-semibold">{title}</h3><p className="mt-3 text-sm leading-6 opacity-70">{text}</p></article>;
 }
 
-function EvidenceCard(item: typeof evidence[number]) {
+function EvidenceCard(item: EvidenceItem) {
   return (
     <article className="evidence-card">
       <div className="evidence-top" style={{ backgroundColor: item.color }}>
@@ -535,6 +774,18 @@ function EvidenceCard(item: typeof evidence[number]) {
         <EvidenceText label="¿Qué aprendimos?" text={item.reflection} icon="light" />
         <EvidenceText label="Aplicación laboral" text={item.application} icon="chart" />
       </div>
+      {item.images && item.images.length > 0 && (
+        <div className={`grid gap-4 border-t border-black/[.06] bg-[#FAF9F6] px-6 py-5 sm:px-8 ${item.images.length > 1 ? "sm:grid-cols-2" : ""}`}>
+          {item.images.map((media) => (
+            <figure key={media.src} className="overflow-hidden rounded-xl border border-black/[.06] bg-white p-3">
+              <div className="flex justify-center">
+                <img src={media.src} alt={media.caption} className="max-h-72 w-auto rounded-lg object-contain" />
+              </div>
+              <figcaption className="mt-3 text-center text-xs text-[#77706A]">{media.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
     </article>
   );
 }

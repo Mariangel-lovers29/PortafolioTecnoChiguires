@@ -1,5 +1,10 @@
 {
-  "description": "Presenta el portafolio académico de cinco estudiantes de la UNETI, organizando actividades, evidencias y reflexiones para mostrar sus aprendizajes en informática.",
+  "title": "PanQueo — Portafolio Tecno Chigüires | UNETI",
+  "language": "es",
+  "icons": {
+    "icon": "/images/panqueo-icono.png"
+  },
+  "description": "Portafolio académico de Tecno Chigüires (UNETI) para Formación Sociocrítica III, centrado en la innovación y vinculado al proyecto PanQueo.",
   "robots": {
     "index": false
   },
